@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية هاير للابتكار - نظام إدارة المدربين</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨‍🏫</text></svg>">
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>أكاديمية هاير للابتكار</h1>
+                <span class="version">v2.0</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="active"><i class="fas fa-home"></i> الرئيسية</a>
+                <a href="#trainers"><i class="fas fa-chalkboard-teacher"></i> المدربين</a>
+                <a href="#add"><i class="fas fa-user-plus"></i> إضافة مدرب</a>
+                <a href="#stats"><i class="fas fa-chart-bar"></i> الإحصائيات</a>
+            </div>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- رأس الصفحة -->
+    <header class="hero">
+        <div class="hero-content">
+            <h2>نظام إدارة مدربين أكاديمية هاير للابتكار</h2>
+            <p>إدارة احترافية لأكثر من 800 مدرب مع إمكانيات متقدمة للبحث والتصفية والتعديل</p>
+            <div class="hero-features">
+                <div class="feature">
+                    <i class="fas fa-save"></i>
+                    <span>حفظ تلقائي</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-search"></i>
+                    <span>بحث متقدم</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-filter"></i>
+                    <span>تصفية ذكية</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-cloud"></i>
+                    <span>نسخ احتياطي</span>
+                </div>
+            </div>
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-number" id="totalTrainers">0</span>
+                    <span class="stat-label">مدرب</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" id="maleTrainers">0</span>
+                    <span class="stat-label">مدرب</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" id="femaleTrainers">0</span>
+                    <span class="stat-label">مدربة</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" id="storageStatus">100%</span>
+                    <span class="stat-label">سعة التخزين</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-image">
+            <i class="fas fa-users"></i>
+        </div>
+    </header>
+
+    <!-- قسم البحث والتصفية -->
+    <section class="filter-section">
+        <div class="container">
+            <h3><i class="fas fa-filter"></i> تصفية المدربين</h3>
+            <div class="filter-controls">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="ابحث بالاسم، التخصص، الجنسية...">
+                </div>
+                <select id="genderFilter">
+                    <option value="">كل الجنسيات</option>
+                    <option value="ذكر">ذكر</option>
+                    <option value="أنثى">أنثى</option>
+                </select>
+                <select id="qualificationFilter">
+                    <option value="">كل المؤهلات</option>
+                    <option value="دكتوراه">دكتوراه</option>
+                    <option value="ماجستير">ماجستير</option>
+                    <option value="بكالوريوس">بكالوريوس</option>
+                    <option value="دبلوم">دبلوم</option>
+                    <option value="أخرى">أخرى</option>
+                </select>
+                <select id="specializationFilter">
+                    <option value="">كل التخصصات</option>
+                    <option value="تكنولوجيا المعلومات">تكنولوجيا المعلومات</option>
+                    <option value="إدارة الأعمال">إدارة الأعمال</option>
+                    <option value="الهندسة">الهندسة</option>
+                    <option value="العلوم">العلوم</option>
+                    <option value="اللغات">اللغات</option>
+                    <option value="التسويق">التسويق</option>
+                    <option value="المحاسبة">المحاسبة</option>
+                    <option value="الطب">الطب</option>
+                    <option value="القانون">القانون</option>
+                </select>
+                <button class="btn-reset" id="resetFilters">
+                    <i class="fas fa-redo"></i> إعادة تعيين
+                </button>
+            </div>
+            <div class="filter-info">
+                <p id="filterResults">عرض جميع المدربين</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم عرض المدربين -->
+    <section class="trainers-section" id="trainers">
+        <div class="container">
+            <div class="section-header">
+                <h3><i class="fas fa-chalkboard-teacher"></i> قائمة المدربين</h3>
+                <div class="section-actions">
+                    <button class="btn-add" id="openAddForm">
+                        <i class="fas fa-user-plus"></i> إضافة مدرب جديد
+                    </button>
+                    <button class="btn-import" id="importBtn">
+                        <i class="fas fa-file-import"></i> استيراد
+                    </button>
+                    <button class="btn-export" id="exportBtn">
+                        <i class="fas fa-file-export"></i> تصدير
+                    </button>
+                    <input type="file" id="importInput" accept=".json" style="display: none;">
+                </div>
+            </div>
+            
+            <div class="trainers-grid" id="trainersContainer">
+                <!-- سيتم إضافة المدربين ديناميكياً هنا -->
+            </div>
+            
+            <div class="pagination-container">
+                <div class="pagination-info">
+                    <span id="paginationInfo">عرض 0 من 0 مدرب</span>
+                </div>
+                <div class="pagination" id="pagination">
+                    <!-- سيتم إضافة أرقام الصفحات هنا -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- نموذج إضافة/تعديل مدرب -->
+    <div class="modal" id="trainerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">إضافة مدرب جديد</h3>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <form id="trainerForm">
+                <input type="hidden" id="trainerId">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name"><i class="fas fa-user"></i> الاسم الكامل *</label>
+                        <input type="text" id="name" required>
+                        <small class="form-hint">أدخل الاسم الرباعي للمدرب</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone"><i class="fas fa-phone"></i> رقم الهاتف *</label>
+                        <input type="tel" id="phone" required pattern="[0-9]{10,15}">
+                        <small class="form-hint">أدخل رقم الهاتف (10-15 رقم)</small>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> البريد الإلكتروني *</label>
+                        <input type="email" id="email" required>
+                        <small class="form-hint">example@domain.com</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="nationality"><i class="fas fa-globe"></i> الجنسية *</label>
+                        <input type="text" id="nationality" required list="nationalities">
+                        <datalist id="nationalities">
+                            <option value="مصري">
+                            <option value="سعودي">
+                            <option value="أردني">
+                            <option value="إماراتي">
+                            <option value="قطري">
+                            <option value="كويتي">
+                            <option value="عماني">
+                            <option value="بحريني">
+                            <option value="يمني">
+                            <option value="سوري">
+                            <option value="لبناني">
+                            <option value="فلسطيني">
+                            <option value="عراقي">
+                            <option value="سوداني">
+                            <option value="جزائري">
+                            <option value="مغربي">
+                            <option value="تونسي">
+                            <option value="ليبي">
+                            <option value="موريتاني">
+                        </datalist>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="gender"><i class="fas fa-venus-mars"></i> الجنس *</label>
+                        <select id="gender" required>
+                            <option value="">اختر الجنس</option>
+                            <option value="ذكر">ذكر</option>
+                            <option value="أنثى">أنثى</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="qualification"><i class="fas fa-graduation-cap"></i> المؤهل العلمي *</label>
+                        <select id="qualification" required>
+                            <option value="">اختر المؤهل</option>
+                            <option value="دكتوراه">دكتوراه</option>
+                            <option value="ماجستير">ماجستير</option>
+                            <option value="بكالوريوس">بكالوريوس</option>
+                            <option value="دبلوم">دبلوم</option>
+                            <option value="أخرى">أخرى</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label for="specialization"><i class="fas fa-briefcase"></i> التخصص *</label>
+                        <input type="text" id="specialization" required list="specializations">
+                        <datalist id="specializations">
+                            <option value="تكنولوجيا المعلومات">
+                            <option value="إدارة الأعمال">
+                            <option value="الهندسة">
+                            <option value="العلوم">
+                            <option value="اللغات">
+                            <option value="التسويق">
+                            <option value="المحاسبة">
+                            <option value="الطب">
+                            <option value="القانون">
+                            <option value="الفنون">
+                            <option value="التربية">
+                            <option value="الصحة">
+                            <option value="الزراعة">
+                            <option value="السياحة">
+                            <option value="الإعلام">
+                        </datalist>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label for="details"><i class="fas fa-info-circle"></i> التفاصيل الإضافية (ملف شخصي كامل)</label>
+                        <textarea id="details" rows="6" placeholder="يمكنك إضافة جميع التفاصيل المتعلقة بالمدرب هنا مثل الخبرات والدورات السابقة والمهارات والإنجازات..."></textarea>
+                        <small class="form-hint">أضف معلومات مفصلة عن خبرات المدرب وإنجازاته</small>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" id="cancelForm">
+                        <i class="fas fa-times"></i> إلغاء
+                    </button>
+                    <button type="submit" class="btn-submit" id="submitForm">
+                        <i class="fas fa-save"></i> حفظ المدرب
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة عرض الملف الشخصي الكامل -->
+    <div class="modal" id="profileModal">
+        <div class="modal-content profile-modal">
+            <div class="modal-header">
+                <h3 id="profileName">الملف الشخصي</h3>
+                <button class="modal-close" id="closeProfile">&times;</button>
+            </div>
+            <div class="profile-content" id="profileContent">
+                <!-- سيتم تعبئة المحتوى ديناميكياً -->
+            </div>
+        </div>
+    </div>
+
+    <!-- قسم المعلومات -->
+    <section class="info-section">
+        <div class="container">
+            <h3><i class="fas fa-info-circle"></i> معلومات النظام</h3>
+            <div class="info-content">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-save"></i>
+                    </div>
+                    <div class="info-text">
+                        <h4>حفظ تلقائي</h4>
+                        <p>جميع التعديلات والإضافات تحفظ تلقائياً في متصفحك ولا تضيع عند إغلاق الصفحة.</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div class="info-text">
+                        <h4>سعة تخزين كبيرة</h4>
+                        <p>النظام يدعم تخزين أكثر من 800 مدرب بكل تفاصيلهم مع الحفاظ على الأداء السريع.</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="info-text">
+                        <h4>نسخ احتياطي</h4>
+                        <p>يمكنك تصدير جميع البيانات واستيرادها في أي وقت للنسخ الاحتياطي أو النقل بين الأجهزة.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الإحصائيات -->
+    <section class="stats-section" id="stats">
+        <div class="container">
+            <h3><i class="fas fa-chart-bar"></i> إحصائيات المدربين</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h4>إجمالي المدربين</h4>
+                        <p class="stat-value" id="statTotal">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-male"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h4>مدربين ذكور</h4>
+                        <p class="stat-value" id="statMale">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-female"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h4>مدربات إناث</h4>
+                        <p class="stat-value" id="statFemale">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h4>حاملي الدكتوراه</h4>
+                        <p class="stat-value" id="statPhd">0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>أكاديمية هاير للابتكار</h3>
+                    <p>نظام إدارة المدربين المتقدم</p>
+                </div>
+                <div class="footer-info">
+                    <p><i class="fas fa-check-circle"></i> يدعم حفظ البيانات تلقائياً</p>
+                    <p><i class="fas fa-check-circle"></i> سعة تخزين لأكثر من 800 مدرب</p>
+                    <p><i class="fas fa-check-circle"></i> بحث وتصفية متقدمة</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>جميع الحقوق محفوظة &copy; <span id="currentYear"></span> أكاديمية هاير للابتكار - الإصدار 2.0</p>
+                <div class="footer-actions">
+                    <button id="backupBtn" class="footer-btn">
+                        <i class="fas fa-download"></i> نسخة احتياطية
+                    </button>
+                    <button id="restoreBtn" class="footer-btn">
+                        <i class="fas fa-upload"></i> استعادة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- رسائل التنبيه -->
+    <div id="notification" class="notification"></div>
+
+    <!-- نافذة تأكيد الحذف -->
+    <div class="modal" id="confirmModal">
+        <div class="modal-content confirm-modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-exclamation-triangle"></i> تأكيد الحذف</h3>
+                <button class="modal-close" id="closeConfirm">&times;</button>
+            </div>
+            <div class="confirm-body">
+                <p id="confirmMessage">هل أنت متأكد من حذف هذا المدرب؟</p>
+            </div>
+            <div class="confirm-actions">
+                <button class="btn-cancel" id="cancelDelete">إلغاء</button>
+                <button class="btn-confirm" id="confirmDelete">نعم، احذف</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
